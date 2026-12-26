@@ -418,7 +418,7 @@ function bindPageEvents(){
  document.querySelectorAll('[data-open-conversation]').forEach(b=>b.addEventListener('click',()=>{activeConversation=b.dataset.openConversation;renderPage();}));
  document.querySelectorAll('[data-read-notification]').forEach(b=>b.addEventListener('click',()=>markRead(b.dataset.readNotification)));
  document.querySelectorAll('[data-download-file]').forEach(b=>b.addEventListener('click',()=>downloadFile(b.dataset.downloadFile,b.dataset.fileName)));
- document.querySelectorAll('#page-content [data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 
  document.querySelector('#profile-form')?.addEventListener('submit',saveProfile);
  document.querySelector('#add-subject')?.addEventListener('click',openSubjectModal);
@@ -509,4 +509,4 @@ async function boot(){
  currentUser=session.user;await ensureProfile(currentUser);appShell();
 }
 
-boot().catch(error=>{root.innerHTML=`<div class="setup-wrap"><div class="setup-card"><h1>StudyX could not start</h1><p>${esc(friendlyError(error))}</p><button class="btn primary" onclick="location.reload(
+boot().catch(error=>{root.innerHTML=`<div class="setup-wrap"><div class="setup-card"><h1>StudyX could not start</h1><p>${esc(friendlyError(error))}</p><button class="btn primary" onclick="location.reload()">Reload</button></div></div>`;});
